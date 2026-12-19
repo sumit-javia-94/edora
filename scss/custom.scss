@@ -1,0 +1,56 @@
+@use "inc/var" as *;
+@use "inc/mixins" as *;
+@use "typography" as *;
+@use "reusable" as *;
+@use "header" as *;
+@use "footer" as *;
+@use "templates/home" as *;
+@use "templates/photovoltaique" as *;
+@use "templates/flexible" as *;
+@use "templates/actulitis" as *;
+@use "templates/contact" as *;
+@use "templates/member" as *;
+@use "templates/single" as *;
+@use "templates/devenier" as *;
+@use "templates/propos" as *;
+
+
+html {
+    scrollbar-width: thin;
+     scrollbar-color: $blue $sky-bg; 
+    overflow-x:hidden;
+}
+body{
+    min-height: 100vh;
+	transition: all 0.5s ease;
+	-webkit-font-smoothing: antialiased;    
+	-moz-osx-font-smoothing: grayscale;
+    font-family: $font-raleway;
+    font-weight: $font-normal;
+    margin: 0 !important;
+    font-optical-sizing: auto;
+    font-size:16px;
+    line-height:24px;
+    color: $news-head;
+    overflow-x:hidden;
+}
+.edora-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    .middle-sections{
+      flex-grow: 1;
+    }
+}
+.edora-loadbar{
+    position: fixed;
+    width: 0%;             
+    height: 3px;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    background-color: $news-head;
+}
+* {
+    -webkit-tap-highlight-color: transparent;
+}

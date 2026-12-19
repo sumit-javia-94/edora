@@ -1,0 +1,370 @@
+@use "./inc/mixins" as *;
+@use "./inc/var" as *;
+.custom-header{
+    z-index: 9 !important;
+    padding-block: 31px;
+    .grid-marign-x{
+        align-items: center
+    }
+    .header-menu{
+        @include flex(row,flex-end,center, wrap,35px);
+        ul{
+            @include flex(row,flex-end,center, wrap,35px);
+            li{
+                margin: 0;
+                a{
+                    color: $news-head;
+                    font-family: $font-outfit;
+                }
+               
+                &.current_page_item{
+                    a{
+                        color: $sky-blue;
+                    }
+                }
+                &.menu-item-has-children{
+                    @include position-relative;
+                    padding-right: 15px;
+                    .dropdown_arrow{
+                        position: absolute;
+                        top: 9px;
+                        right: 0;
+                        width: 8px;
+                        height: 8px;
+                        content: "";
+                        background: url("../assets/images/angle-down.svg") no-repeat center center/contain;
+                        display: block;
+                        @include transition(all);
+                        cursor: pointer;
+                    }
+                }
+                .sub-menu{
+                    @include position-absolute(100%, null, null,50%);
+                    @include flex(column,flex-start,flex-start,wrap,10px);  
+                    min-width: 240px;
+                    padding: 23px 22px 23px;
+                    background-color: $white;
+                    @include border-radius(22px);
+                    transition-property: all;
+                    transition-timing-function: cubic-bezier(0.4,0,0.2,1);
+                    transition-duration: 200ms;
+                    transition-duration: 300ms;
+                    list-style-type: none;
+                    opacity: 0;
+                    visibility: hidden;
+                    margin: 24px 0 0 0;
+                    transform: translateX(-50%);
+                    box-shadow:  0 10px 30px rgba(12,28,59,.22);
+                    li{
+                        padding-right: 0;
+                        a{
+                            padding: 0;
+                            @include border-radius(0px);
+                            background-color: unset;
+                            color: $blue;
+                            &:hover{
+                                color: $sky-blue;
+                            }
+                        }
+                        
+                    }
+                    &::after{
+                        content: "";
+                        @include position-absolute(null,null,100%,50%);
+                        @include z-index(10);
+                        margin-left: -1rem;
+                        display: block;
+                        height: 0px;
+                        width: 0px;
+                        border-width: 8px;
+                        border-top-width: 8px;
+                        border-top-width: 0px;
+                        border-style: solid;
+                        border-color: transparent;
+                        border-top-color: transparent;
+                        border-bottom-color: transparent;
+                        border-top-color: $white;
+                        border-bottom-color: $white;
+                    }
+                }
+                &:hover{
+                    &.menu-item-has-children{
+                        .dropdown_arrow{
+                            transform: rotate(180deg);
+                        }
+                    }
+                    .sub-menu{
+                        transition-property: all;
+                        transition-timing-function: cubic-bezier(0.4,0,0.2,1);
+                        transition-duration: 200ms;
+                        transition-duration: 300ms;
+                        opacity: 1;
+                        visibility: visible;
+                    }
+                }
+            }
+        }
+        .header-btn{
+            a{
+                padding: 8px 20px;
+                font-size: 17px;
+                line-height: 1;
+                border: 1px solid $border;
+                @include border-radius(50px);
+                color: $news-head;
+                font-family: $font-outfit;
+            }
+        }
+    }
+    @include respond(minilaptop){
+        .header-menu{
+            column-gap: 25px;
+            ul{
+                column-gap: 25px;
+            }
+        }
+    }
+    @include respond(tablet){
+        padding-block: 30px;
+        .header-menu{
+            gap: 12px;
+            .edora-account{
+                display: none;
+            }
+           .hamburger-icon{
+                width: 56px;
+                height: 56px;
+                @include border-radius(50px);
+                cursor: pointer;
+                border: 1px solid  $border;
+                @include flex(column, center,center,wrap,null);
+                .menu-btn{
+                    width: 23px;
+                    @include flex(column, center, center,wrap,null);
+                    span{
+                        width: 100%;
+                        height: 2px;
+                        margin-block: 2px;
+                        background-color: $news-head;
+                        display: flex;
+                        @include transition(all);
+                    }
+                }
+           } 
+        }
+    }
+    @include respond(mobile){
+        padding-block: 16px;
+        .grid-marign-x{
+            justify-content: space-between;
+        }
+        .header-menu {
+            .hamburger-icon {
+                width: 46px;
+                height: 46px;
+            }
+        }
+    }
+}
+.brown-theme{
+    .custom-header{
+        .header-menu{
+            .header-btn{
+                a{
+                    color: $black;
+                }
+            }
+            .edora-account {
+                svg{
+                    *{
+                        stroke: $black;
+                    }
+                }
+            }
+        }
+        @include respond(tablet){
+            .header-menu{
+                .hamburger-icon {
+                    .menu-btn{
+                        span{
+                            background-color: $black;
+                        }
+                    }
+                }
+            } 
+        }
+    }
+}
+.edora-responsive-open{
+    #site-header{
+        background-color: transparent;
+        @include z-index(9);
+        .header-menu{
+            .header-btn{
+                @include display-mode(none);
+            }
+          .hamburger-icon{
+                .menu-btn{
+                    span{
+                        transform: rotate(135deg);
+                        &:nth-child(2){
+                            opacity: 0;
+                        }
+                        &:last-child{
+                            transform: rotate(45deg);
+                             margin-top: -10px;
+                        }
+                    }
+                }
+           }
+            .edora-account{
+                width: 56px;
+                height: 56px;
+                @include border-radius(50px);
+                cursor: pointer;
+                border: 1px solid  $border;
+                @include flex(column, center,center,wrap,null);
+            }
+        }
+        &.open-menu{
+            // position: fixed;
+            // @include full-width;
+        }
+    }  
+    @include respond(mobile){
+        #site-header{
+            .header-menu{
+                .edora-account{
+                    width: 46px;
+                    height: 46px;
+                }
+            }
+        }  
+    }
+}
+.edora-res-menu {
+    position: fixed;
+    height: 100vh;
+    z-index: 9;
+    transition: all 0.5s ease-in-out;
+    width: 100%;
+    visibility: hidden;
+    right: -100%;
+    background-color: $white;
+    top: 0;
+    padding-top: 180px;
+    @include z-index(8);
+    @include flex(column,flex-start,flex-start,nowrap,null);
+    padding-inline: 46px;
+    .res-menu-wrapper{
+        flex-grow: 1;
+        @include full-width;
+        height: calc(100% - 80px);
+        padding-bottom: 20px;
+        overflow-y: auto;
+        .edora-header-menu{
+             li{
+                padding-block: 23px;
+                border-bottom: 1px solid $blue-border;
+                margin-bottom: 0;
+                > a{
+                    font-size: 33px;
+                    line-height: 40px;
+                    font-family: $font-outfit;
+                    font-weight: $font-medium;
+                    color: $blue;
+                }
+                &.menu-item-has-children {
+                    @include flex(row,space-between,center,wrap,null);
+                    .dropdown_arrow{
+                        background: url("../assets/images/blue-arr.svg") no-repeat right top / cover;
+                        width: 29px;
+                        height: 29px;
+                        @include display-mode(block);
+                        rotate: 90deg;
+                        @include transition(all);
+                        cursor: pointer;
+                        &.is-active{
+                            rotate: -90deg;
+                        }
+                    }
+                    .sub-menu{
+                        list-style-type: none;
+                        display: none;
+                        position: static;
+                        padding-left: 33px;
+                        @include full-width;
+                        margin: 15px 0 0;
+                        li{
+                            padding-block: 10px;
+                            a{
+                                font-size: 22px;
+                                line-height: 28px;
+                            }
+                        }
+                    }
+                }
+                &:last-child{
+                    border: 0;
+                }
+            }
+        }
+    }
+    .res-menu-bottom{
+        @include full-width;
+        @include flex(row,space-between,center,wrap,null);
+        padding-block: 20px;
+        border-top: 1px solid $blue-border;
+        ul{
+            @include flex(row,flex-start,center,wrap,15px);
+            margin: 0;
+            li{
+                margin: 0;
+                a{
+                    color: $blue;
+                }
+            }
+        }
+    }
+    &.open{
+        visibility: visible;
+        right: 0;
+    }
+    @include respond(mobile){
+        padding-inline: 23px;
+        padding-top: 110px;
+        .res-menu-wrapper{
+            height: calc(100% - 60px);
+            .edora-header-menu{
+                 li{
+                    padding-block: 17px;
+                    > a{
+                        font-size: 22px;
+                        line-height: 25px;
+                    }
+                    &.menu-item-has-children {
+                        @include flex(row,space-between,center,wrap,null);
+                        .dropdown_arrow{
+                            width: 20px;
+                            height: 20px;
+                        }
+                        .sub-menu{
+                            padding-left: 13px;
+                            margin: 10px 0 0;
+                            li{
+                                padding-block: 8px;
+                                a{
+                                    font-size: 18px;
+                                    line-height: 24px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+.edora-open{
+    overflow-y: hidden;
+}

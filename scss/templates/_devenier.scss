@@ -1,0 +1,213 @@
+@use '../inc/mixins' as *;
+@use '../inc/var' as *;
+
+.edora-debanner-sec{
+    padding: 29px 0 22px;
+    .edora-debanner-wrapper {
+        @include border-radius(20px);
+        padding: 40px 30px 58px 47px;
+        @include position-relative;
+        @include z-index(2);
+        background: transparent linear-gradient(76deg, #007E83 0%, #31BCCE 0%, #1AAFA1 26%, #7EC041 100%) 0% 0% no-repeat padding-box;
+        min-height: 311px;
+        *{
+            color: $white;
+        }
+        .grid-x{
+            align-items: center;
+            .edora-banner-title{
+                h1{
+                    margin-bottom: 42px;
+                }
+            }
+        }
+        &::after{
+            @include position-absolute(null,0,0,null);
+            content: "";
+            background: url("../assets/images/devenier_bg.svg") no-repeat right bottom / contain;
+            width: 339px;
+            height: 319px;
+            margin-inline: auto;
+            @include z-index(-1);
+        }
+        .edora-banner-texte {
+            ul{
+                li{
+                    font-size: 22px;
+                    line-height: 28px;
+                    padding-left: 32px;
+                    @include position-relative;
+                    &::before{
+                        @include position-absolute(7px,null,null,0);
+                        content: "";
+                        width: 15px;
+                        height: 13px;
+                        background: url("../assets/images/check-mark.svg") no-repeat left top /contain;
+                    }
+                }
+            }
+        }
+    }
+    @include respond(tablet){
+        padding: 8px 0 22px;
+        .edora-debanner-wrapper{
+            padding: 24px 30px 45px;
+            background: linear-gradient(56deg, #007E83 0%, #31BCCE 0%, #1AAFA1 16%, #7EC041 120%) 0% 0% no-repeat padding-box;
+            .grid-x{
+                .edora-banner-title{
+                    h1{
+                        margin-bottom: 30px;
+                        br{
+                            @include display-mode(none);
+                        }
+                    }
+                }
+            }
+            &::after{
+                width: 488px;
+                height: 432px;
+                background: url("../assets/images/devenier_tablet.svg") no-repeat right bottom / contain;
+                
+            }
+            .edora-banner-texte {
+                ul{
+                    margin-bottom: 40px;
+                }
+            }
+
+        }
+    }
+    @include respond(mobile){
+        padding: 20px 0 21px;
+        .edora-debanner-wrapper{
+            padding:21px 19px;
+            background: transparent linear-gradient(51deg, #007E83 0%, #31BCCE 0%, #1AAFA1 26%, #7EC041 100%) 0% 0% no-repeat padding-box;
+            .grid-x{
+                .edora-banner-title{
+                    h1{
+                        margin-bottom: 18px;
+                        br{
+                            @include display-mode(block);
+                        }
+                    }
+                }
+            }
+            &::after{
+                width: 333px;
+                height: 295px;
+                background: url("../assets/images/devenier_tablet.svg") no-repeat right bottom / contain;
+            }
+            .edora-banner-texte {
+                ul{
+                    margin-bottom: 23px;
+                    li{
+                        font-size: 16px;
+                        line-height: 24px;
+                        padding-left: 25px;
+                        &::before{
+                            width: 13px;
+                            height: 11px;
+                        }
+                    }
+                }
+            }
+
+        }
+    }
+}
+.edora-text-one-sec{
+    padding: 22px 0 45px;
+    .edora-content-text {
+        max-width: 600px;
+    }
+    @include respond(tablet){
+        padding: 22px 0;
+        .edora-content-title{
+            h3{
+                margin-bottom: 10px;
+            }
+        }
+        .edora-content-text {
+            max-width: 100%;
+        }
+    }
+}
+.edora-slider-photo-sec{
+    padding: 45px 0 52px;
+    .edora-photo-lists {
+        .slick-list {
+            overflow: visible;
+            .slick-slide {
+                margin-right: 32px;
+                .edora-photo-item{
+                    aspect-ratio: 1/1;
+                    img{
+                        @include border-radius(20px);
+                        @include object-fit-box(cover,100%,100%);
+                    }
+                }
+            }
+        }
+    }
+    @include respond(tablet){
+        padding: 22px 0 34px;
+        .edora-photo-lists {
+            .slick-list {
+                padding-left: 180px !important;
+                padding-right: 250px !important;
+                .slick-slide {
+                    margin-right: 22px;
+                }
+            }
+        }
+    }
+    @include respond(mobile){
+        padding: 20px 0 15px;
+        .edora-photo-lists {
+            .slick-list {
+                padding-left: 0px !important;
+                padding-right: 0px !important;
+                .slick-slide {
+                    margin-right: 10px;
+                    .edora-photo-item{
+                        img{
+                            @include border-radius(10px);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+.edora-text-two-sec{
+    padding: 45px 0 90px;
+    .scroll-btn{
+        margin-top: 30px;
+    }
+    @include respond(tablet){
+        padding: 34px 0 76px;
+        .scroll-btn{
+            margin-top: 50px;
+        }
+        .edora-content-title{
+            h3{
+                br{
+                    @include display-mode(none);
+                }
+            }
+        }
+    }
+    @include respond(mobile){
+        padding: 16px 0 70px;
+        .scroll-btn{
+            margin-top: 16px;
+        }
+        .edora-content-title{
+            h3{
+                br{
+                    @include display-mode(block);
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,207 @@
+@use "./inc/mixins" as *;
+@use "./inc/var" as *;
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+h1,h2,h3,h4,h5,h6{
+    font-family: $font-outfit;
+    font-weight: $font-medium;
+    margin-bottom: 20px;
+    letter-spacing: 0;
+}
+h1,h2,h3, h4{
+    span{
+        font-weight: $font-light;
+        display: block;
+    }
+}
+.home, .page-template-template-devenir-membre {
+h1{
+    font-size: 75px;
+    line-height: 70px;
+    @include respond(mobile){
+        font-size: 40px;
+        line-height: 40px;
+        margin-bottom: 10px;
+    }
+}
+}
+h1,h2{
+    font-size: 55px;
+    line-height: 55px;
+    @include respond(mobile){
+        font-size: 35px;
+        line-height: 35px;
+    }
+}
+h3{
+    font-size: 40px;
+    line-height: 42px;
+    @include respond(mobile){
+        font-size: 28px;
+        line-height: 30px;
+    }
+}
+h4{
+    font-size: 33px;
+    line-height: 40px;
+    @include respond(mobile){
+        font-size: 22px;
+        line-height: 25px;
+    }
+}
+h5{
+    font-size: 22px;
+    line-height: 28px;
+    @include respond(mobile){
+        font-size: 18px;
+        line-height: 22px;
+    }
+}
+a{  
+    font-size: 16px;
+    font-weight: $font-medium;
+    @include transition(all);
+    @media screen and (min-width:768px) {
+        &:hover, &:visited, &:focus{
+            color: $sky-blue;
+        }
+    }
+    @include respond(mobile){
+        font-size: 14px;
+        line-height: 20px;
+    }
+}
+p,li{
+    font-size: 16px;
+    line-height: 24px;
+     @include respond(mobile){
+        font-size: 14px;
+        line-height: 20px;
+    }
+}
+p a, li a:not(.menu-item a){
+    font-size: inherit;
+    color: $sky-blue;
+    text-decoration: underline;
+    &:hover{
+        opacity: 0.6;
+    }
+}
+p{
+    margin-bottom: 21px;
+    @include respond(mobile){
+        margin-bottom: 14px;
+    }
+    &:last-child{
+        margin-bottom: 0;
+    }
+    &.big-p{
+        font-size: 18px;
+        line-height: 30px;
+        @include respond(mobile){
+            font-size: 16px;
+            line-height: 24px;
+        }
+    }
+}
+ol{
+    margin-left: 0;
+    list-style-position: inside;
+}
+ul{
+    margin: 0;
+    list-style-type: none;
+    li{
+        margin: 0 0 10px 0px;
+    }
+}
+.edora-content_sec{
+ul{
+    margin: 0;
+    list-style-type: none;
+    li:not(.header-menu li){
+        @include position-relative;
+        margin: 0 0 10px 0px;
+        padding-left: 18px;
+        &::before{
+            @include position-absolute(10px,null,null,0px);
+            content: "";
+            width: 7px;
+            height: 7px;
+            background:transparent linear-gradient(221deg, #007E83 0%, #31BCCE 0%, #1AAFA1 26%, #7EC041 100%) 0% 0% no-repeat padding-box;
+            @include border-radius(50%);
+        }
+        @include respond(mobile){
+            &::before{
+            width: 6px;
+            height: 6px;
+            }
+        }
+    }
+}
+}
+.brown-theme{
+    h1,h2,h3,h4,h5,h6, p, a, li,span{
+        color: $black;
+    }
+    p a, li a:not(.main-menu li a){
+        color: $black;
+    } 
+    footer{
+        background-color: $black;
+    }  
+}
+.sub-head{
+    background-color: $sky-bg;
+    color: $sky-blue;
+    font-size: 18px;
+    font-family: $font-outfit;
+    font-weight: $font-medium;
+    @include border-radius(50px);
+    line-height: 28px;
+    font-weight: 500;
+    border-radius: 50px;
+    padding: 4px 13px;
+    display: inline-flex;
+    @include respond(mobile){
+        font-size: 16px;
+        line-height: 24px;
+        padding-block: 3px;
+    }
+}
+.common-dots{
+    ul{
+      list-style-type: none;
+      li{
+          margin: 0;
+          padding-left: 26px;
+          @include position-relative;
+          margin-bottom: 10px;
+          font-size: 18px;
+          line-height: 30px;
+          &::before{
+              @include position-absolute(10px,null,null,0);
+              content: "";
+              width: 9px;
+              height: 9px;
+              @include border-radius(50px);
+              background: transparent linear-gradient(271deg, #FFD623 0%, #F47D23 100%) 0% 0% no-repeat padding-box;
+          }
+      }
+      @include respond(mobile){
+        li{
+          padding-left: 16px;
+          font-size: 16px;
+          line-height: 24px;
+          &::before{
+              width: 6px;
+              height: 6px;
+          }
+        }
+      }
+    }
+  }

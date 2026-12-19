@@ -1,0 +1,112 @@
+@use '../inc/mixins'  as *;
+@use '../inc/var'  as *;
+.template-members{
+    background-color: $news-head;
+}
+.edora-members-sec{
+    padding: 88px 0 68px;
+    min-height: 940px;
+    background: url("../assets/images/member-bg.png") no-repeat top 76px right / 649px;
+    .edora-members-title-drop-sec{
+        max-width: 535px;
+        margin-bottom: 70px;
+        padding-bottom: 100px;
+        *{
+            color: $white;
+        }
+        .edora-members-title-sec {
+            margin-bottom: 30px;
+            h1{
+                span{
+                    display: inline-block;
+                    background: linear-gradient(76deg, #00427D 0%, #2BB349 48%, #D7E260 100%);
+                    background-clip: border-box;
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    color: transparent;
+                    font-weight: $font-medium;
+                }
+            }
+        }
+        .edora-members-drop-sec{
+            max-width: 400px;
+            padding: 16px 25px;
+            @include border-radius(26px);
+            background-color: $white-border;
+            position: absolute;
+            @include full-width;
+            @include z-index(1);
+            .dropdown-label{
+                @include full-width;
+                @include position-relative;
+                display: block;
+                &::after{
+                    @include position-absolute(5px,0,null,null);
+                    content: "";
+                    background:url("../assets/images/up-arw.svg") no-repeat right center /contain;
+                    width: 13px;
+                    height: 8px;
+                    filter: brightness(100);
+                    rotate: 180deg;
+                }
+            }
+            *{
+                @include mediumfont;
+                color: $white;
+                line-height: 1;
+            }
+            .edora-dropdown-ul {
+                padding-top: 30px;
+                li{
+                    margin: 0 0 11px 0;
+                    padding-bottom: 11px;
+                    cursor: pointer;
+                    &:not(:last-child){
+                        border-bottom: 1px solid $down-border;
+                    }
+                }
+            }
+            &.open{
+                background-color: $down-menu;
+                *{
+                    color: $news-head;
+                }
+                .dropdown-label{
+                    &::after{
+                        rotate: unset;
+                        filter: unset;
+                    }
+                }
+            }
+        }
+    }
+    @include respond(minilaptop){
+        min-height: auto;
+        background-size: 549px;
+    }
+    @include respond(tablet){
+        background-size: 500px;
+        background-position: top 230px right -186px;
+        padding: 56px 0 12px;
+        .edora-members-title-drop-sec{
+            margin-bottom: 50px;
+            .edora-members-drop-sec{
+                max-width: 346px;
+            }
+        }
+    }
+    @include respond(mobile){
+        background-image: none;
+        padding: 47px 0 0px;
+        .edora-members-title-drop-sec{
+            padding-bottom: 110px;
+            margin-bottom: 0;
+            .edora-members-title-sec{
+                margin-bottom: 20px;
+            }
+            .edora-members-drop-sec{
+                max-width: 90%;
+            }
+        }
+    }
+}

@@ -1,0 +1,201 @@
+@use "var" as *;
+@mixin container{
+    width: 100%;
+    max-width: 1332px;
+    padding-inline: 40px;
+    margin: 0 auto;
+    @include respond(tablet){
+        padding-inline: 40px;
+    }
+    @include respond(mobile){
+        padding-inline: 20px;
+    }
+}
+@mixin firescroll{
+    scrollbar-width: thin;
+    scrollbar-color: $blue $sky-bg; 
+}
+@mixin c-scroll{
+    &::-webkit-scrollbar {
+        width: 5px; 
+        background-color:$sky-bg
+      }
+      &::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+        background-color: $sky-bg;
+      }
+      &::-webkit-scrollbar-thumb {
+        background-color: $blue;
+        border: 2px solid $blue;
+      }
+}
+@mixin italic {
+    font-style: italic;
+}
+@mixin text-align($direction){
+    text-align: $direction;
+}
+@mixin placeholder-style{
+    font-size: inherit;
+    color: inherit;
+    opacity: 1;
+}
+@mixin full-height {
+  height: 100%;
+}
+@mixin full-width {
+  width: 100%;
+}
+@mixin mediumfont{
+    font-size: 18px;
+    line-height: 38px;
+    font-weight: $font-medium;
+    font-family: $font-outfit;
+    @include respond(mobile){
+        font-size: 16px;
+        line-height: 24px;
+    }
+}
+@mixin eminifont{
+    font-size: 12px;
+    line-height: 30px;
+    letter-spacing: 2.4px;
+    @include text-transform(uppercase);
+}
+@mixin bigfont{
+    font-size: 18px;
+    line-height: 20px;
+    letter-spacing: -0.09px;
+    @include text-transform(uppercase);
+}
+@mixin transition($property, $time:0.5s, $ease:ease-in-out){
+    transition:$property $time $ease;
+}
+@mixin box-shadow($x:0, $y:2px, $blur:10px, $color:rgba(0,0,0,0.1)){
+    box-shadow: $x $y $blur $color;
+}
+@mixin text-transform($transform:none){
+    text-transform: $transform;
+}
+@mixin position-absolute($top:null, $right:null, $bottom:null, $left:null){
+    position: absolute;
+    @if $top != null {top : $top;}
+    @if $right != null {right : $right;}
+    @if $bottom != null {bottom : $bottom;}
+    @if $left != null {left : $left;}
+}
+
+@mixin position-relative{
+    position: relative;
+}
+@mixin position-fixed($top:null, $right:null , $bottom:null, $left:null){
+    position: fixed;
+    @if $top != null {top : $top;}
+    @if $right != null {right :$right;}
+    @if $bottom != null {bottom : $bottom;}
+    @if $left != null {left : $left;}
+}
+@mixin position-sticky($top:null, $right:null, $bottom:null, $left:null){
+    position: sticky;
+    @if $top != null {top:$top;}
+    @if $right != null {right:$right;}
+    @if $bottom != null {bottom:$bottom;}
+    @if $left != null {left:$left;}
+}
+@mixin position-center-absolute{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+@mixin position-center-horizontal{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+@mixin display-mode($mode) {
+    @if $mode == block {
+      display: block;
+    } @else if $mode == inline-block {
+      display: inline-block;
+    } @else if $mode == none {
+      display: none;
+    } @else {
+      @warn "Unknown display mode: #{$mode}";
+    }
+  }
+@mixin position-center-vertical{
+    position: absolute;
+    top:50%;
+    transform: translateY(-50%);
+}
+@mixin z-index($level:1){
+    z-index: $level;
+}
+@mixin border-radius($radius:20px){
+    border-radius: $radius;
+}
+@mixin flex($direction:row, $justify:flex-start, $align:center, $wrap:nowrap, $gap:null){
+    display: flex;
+    flex-direction: $direction;
+    justify-content: $justify;
+    align-items: $align;
+    flex-wrap: $wrap;
+   @if $gap != null {gap : $gap;}
+}
+@mixin flex-item($grow:0, $shrink:1, $basis:auto){
+    flex:$grow $shrink $basis;
+}
+@mixin flex-order($order:0){
+    order:$order
+}
+@mixin grid-layout($columns: 1fr 1fr, $gap: 10px) {
+    display: grid;
+    grid-template-columns: $columns;
+    gap: $gap;
+}
+@mixin object-fit-box($fit: cover, $width: 100%, $height: 100%) {
+  width: $width;
+  height: $height;
+  object-fit: $fit;
+  -webkit-object-fit: $fit;
+  -moz-object-fit: $fit;
+}
+
+@mixin respond($breakpoint){
+    @if $breakpoint == minimobile{
+        @media (max-width:360px){
+            @content;
+        }
+    }
+    @else if $breakpoint == mobile{
+        @media (max-width:767px){
+            @content;
+        }
+    }
+    @else if $breakpoint == tablet{
+        @media (max-width:1023px){
+            @content;
+        }
+    }
+    @else if $breakpoint == minilaptop{
+        @media (max-width:1140px){
+            @content;
+        }
+    }
+    @else if $breakpoint == laptop{
+        @media (max-width:1279px){
+            @content;
+        }
+    }
+    @else if $breakpoint == largedesktop{
+        @media (max-width:1440px){
+            @content;
+        }
+    }
+      @else if $breakpoint == extralargedesktop{
+        @media (max-width:1520px){
+            @content;
+        }
+    }
+}

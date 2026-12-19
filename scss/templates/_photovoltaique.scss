@@ -1,0 +1,122 @@
+@use "../inc/mixins" as *;
+@use "../inc/var" as *;
+.edora-filiere-banner{
+    padding: 0;
+    background-color: $bg;
+    .grid-container{
+        @include position-relative;
+        padding-top: 82px;
+        padding-bottom: 102px;
+        .edora-filiere-pictogramme {
+            @include position-absolute(null,-130px,0,null);
+        }
+        .edora-filiere-content{
+            .edora-filiere-title{
+                margin: 20px 0 30px;
+                h1{
+                    font-size: 55px;
+                    line-height: 65px;
+                    span{
+                        // background: linear-gradient(260deg, #ffd623, #f47d23);
+                        background-clip: border-box;
+                        -webkit-background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                        font-weight: $font-medium
+                    }
+                }
+            }
+            .edora-filiere-chiffrecle {
+                padding: 9px 12px;
+                background-color:$white;
+                margin-bottom: 14px;
+                @include border-radius(28px);
+                p{
+                    font-size:13px;
+                    line-height: 20px;
+                    @include flex(row,flex-start,center, nowrap,16px);
+                    span{
+                        padding: 9px 13px;
+                        // background: linear-gradient(244deg, #ffd623, #f47d23);
+                        @include border-radius(18px);
+                        @include mediumfont;
+                        line-height: 1;
+                        flex-shrink: 0;
+                        color: $white;
+                        width: fit-content;
+                    }
+                }
+            }
+            .edora-filiere-source {
+                p{
+                    font-size: 10px;
+                    line-height: 20px;
+                }
+            }
+        }
+
+    }
+    @include respond(largedesktop){
+        .grid-container{
+            .edora-filiere-pictogramme {
+                @include position-absolute(null,-44px,0,null);
+            }
+        }
+    }
+    @include respond(laptop){
+        .grid-container{
+            .edora-filiere-pictogramme {
+              right: -97px;
+              img{
+                width: 80%;
+              }
+            }
+        }
+    }
+    @include respond(tablet){
+        .grid-container{
+            padding-top: 54px;
+            padding-bottom: 43px;
+            .edora-filiere-pictogramme {
+              display: none;
+            }
+            .edora-filiere-content{
+                .edora-filiere-title{
+                    margin: 12px 0 32px;
+                }
+                .edora-filiere-chiffrecle{
+                    max-width: 610px;
+                }
+            } 
+        }
+    }
+    @include respond(mobile){
+        .grid-container{
+            padding-top: 35px;
+            padding-bottom: 26px;
+            .edora-filiere-content{
+                .edora-filiere-title{
+                    margin: 5px 0 20px;
+                    h1{
+                        font-size: 35px;
+                        line-height: 35px;
+                    }
+                }
+                .edora-filiere-chiffrecle{
+                    max-width: 100%;
+                    margin-bottom: 9px;
+                    p{
+                        font-size: 12px;
+                        line-height: 18px;
+                        gap: 20px;
+                        span{
+                            width: 54px;
+                            font-size: 14px;
+                            text-align: center;
+                            padding-block: 11px;
+                        }
+                    }
+                }
+            } 
+        }
+    }
+}

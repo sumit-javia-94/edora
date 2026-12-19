@@ -1,0 +1,116 @@
+@font-face {
+    font-family: 'Outfit';
+    src: url('../assets/fonts/outfit/Outfit-Medium.woff2') format('woff2'),
+        url('../assets/fonts/outfit/Outfit-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('../assets/fonts/outfit/Outfit-Regular.woff2') format('woff2'),
+        url('../assets/fonts/outfit/Outfit-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('../assets/fonts/outfit/Outfit-Bold.woff2') format('woff2'),
+        url('../assets/fonts/outfit/Outfit-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('../assets/fonts/outfit/Outfit-SemiBold.woff2') format('woff2'),
+        url('../assets/fonts/outfit/Outfit-SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('../assets/fonts/outfit/Outfit-Black.woff2') format('woff2'),
+        url('assets/fonts/outfit/Outfit-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('../assets/fonts/outfit/Outfit-Light.woff2') format('woff2'),
+        url('../assets/fonts/outfit/Outfit-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Raleway';
+    src: url('../assets/fonts/raleway/Raleway.woff2') format('woff2'),
+        url('../assets/fonts/raleway/Raleway.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Raleway';
+    src: url('../assets/fonts/raleway/Raleway-Thin.woff2') format('woff2'),
+        url('../assets/fonts/raleway/Raleway-Thin.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Raleway';
+    src: url('../assets/fonts/raleway/Raleway-Bold.woff2') format('woff2'),
+        url('../assets/fonts/raleway/Raleway-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+$blue:#20335F;
+$sky-blue:#30B3EB;
+$sky-bg:rgba(48, 179, 235, 0.09);
+$orange: #F58023;
+$yellow:#FECF24;
+$parrot:#BDD759;
+$parrot-bg:rgba(189, 215, 89, 0.26);
+$green:#0F6660;
+$green-bg:rgba(67, 177, 161, 0.09);
+$date-text: rgba(60, 44, 33, 0.4);
+$white-bg:rgba(255,255,255,0.2);
+$white-opa:rgba(255,255,255,0.3);
+$white-opa4:rgba(255,255,255,0.4);
+$white-border:rgba(255,255,255,0.1);
+$light-border:rgba(1, 58, 127, 0.2);
+$border:#E3E3E3;
+$blue-border:#013A7F33;
+$down-menu:#f3f3f3;
+$white : #ffffff;
+$black:#3C2C21;
+$black-opa:rgba(0,0,0,0.2);
+$down-border:rgba(32, 51, 95, 0.25);
+$footer-brown:#46372b;
+$bg:#F9F9F9;
+$dark-bg:#F8F8F7;
+$news-head:#1F345F;
+$footer-bg:#25437E;
+$news-border:rgba(1, 58, 127, 0.1);
+$blue-border: rgba(32, 51, 95, 0.3);
+$font-outfit: 'Outfit';
+$font-raleway: 'Raleway';
+$font-light:300;
+$font-bold:700;
+$font-normal:400;
+$font-medium:500;
+$font-semibold:600;

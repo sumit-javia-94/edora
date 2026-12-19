@@ -1,0 +1,259 @@
+@use "./inc/mixins" as *;
+@use "./inc/var" as *;
+#site-footer{
+    padding: 43px 0 30px;
+    background-color: $news-head;
+    a{
+        &:hover, &:focus{
+            text-decoration: none;
+        }
+    }
+    .edora-cta-block{
+        padding: 36px 58px 0 44px;
+        background-color: $footer-bg;
+        @include border-radius(15px);
+        @include position-relative;
+        @include z-index(0);
+        overflow: hidden;
+        min-height: 340px;
+        h3{
+            max-width: 450px;
+        }
+        .circle-svg{
+            @include position-absolute(null,-20px,-327px,null);
+            width: 728px;
+            height: 552px;
+            @include z-index(-1);
+        }
+        .cta_btn{
+            @include flex(row,flex-end,flex-start,wrap,null);
+        }
+        @include respond(tablet){
+            min-height: 309px;
+            padding: 27px 31px 50px 31px;
+            .cta_btn{
+                justify-content: flex-start;
+                margin-top: 40px;
+            }
+            .circle-svg{
+                @include position-absolute(45px,-224px,auto,null);
+                background-size: cover;
+                width: 607px;
+                height: 462px;
+            }
+        }
+        @include respond(mobile){
+            min-height: 226px;
+            padding: 20px 27px 28px 27px;
+            h3{
+                font-size: 25px;
+                line-height: 27px;
+                max-width: 358px;
+            }
+            .cta_btn{
+                margin-top: 35px;
+            }
+            .circle-svg{
+                @include position-absolute(-3px,-175px,auto,null);
+                background-position: right 0px center;
+                width: 425px;
+                height: 345px;
+            }
+        }
+    }
+    *{
+        color: $white;
+        font-variant-numeric: lining-nums;
+    }
+    a{
+        &:hover{
+            opacity: 0.6;
+        }
+    }
+    .edora-footer{
+        padding-top: 57px;
+        .edora-footer-top{
+            padding-bottom: 55px;
+            .edora-footer-logo{
+                padding-top: 10px;
+            }
+            .edora-adresse {
+                padding:22px 0 42px;
+            }
+            .common-link{
+                a{
+                    font-weight: $font-bold;
+                    color: $sky-blue;
+                    padding-bottom: 4px;
+                    border-bottom: 1px solid $sky-blue;
+                }
+                &.edora-mail {
+                    margin-top: 16px;
+                }
+            }
+            .edora-newsletter-wrapper{
+                max-width: 396px;
+                margin-left: auto;
+                .edora-newsletter_title{
+                    h4{
+                        font-size: 25px;
+                        line-height: 30px;
+                        margin-bottom: 19px;
+                    }
+                }
+                .edora-newsletter_form{
+                    .quform-element-submit{
+                        @include position-absolute(6px,8px,null,null);
+                        margin: 0;
+                        .quform-button-submit-default{
+                            margin: 0;
+                            .quform-submit{
+                                background-color: $sky-blue;
+                            }
+                        }
+                    }
+                    .quform-child-elements{
+                        @include position-relative;
+                        @include border-radius(26px);
+                        background-color: $black-opa;
+                        padding: 14px 9px 13px 16px;
+                        margin-bottom: 26px;
+                        .quform-spacer{
+                            padding: 0;
+                            margin: 0;
+                            .quform-field-email{
+                                background-color: transparent;
+                                border: 0;
+                                padding: 0;
+                                font-size: 16px;
+                                color: $white;
+                                &:focus{
+                                    box-shadow: none;
+                                }
+                            }
+                        }
+                        .quform-loading{
+                            @include position-absolute(null,-45px,null,null);
+                        }
+                    }
+                }
+            }
+        }
+        .edora-bottom-wrapper{
+            padding-top: 26px;
+            border-top: 1px solid $white-border;
+            align-items: center;
+            .custom-footer-menu{
+                ul{
+                    @include flex(row, flex-start,center,wrap,15px);
+                    li{
+                        margin: 0;
+                    }
+                }
+            }
+            *{
+                font-size: 14px;
+                letter-spacing: 0;
+              
+            }
+        }
+        @include respond(tablet){
+            padding-top: 65px;
+            .edora-footer-top{
+                .edora-footer-logo{
+                    display: none;
+                }
+                .edora-adresse {
+                    padding-top: 0;
+                }
+                .edora-newsletter-wrapper{
+                    max-width: 100%;
+                }
+            }
+        }
+        @include respond(mobile){
+            padding-top: 50px;
+            @include position-relative;
+            .edora-footer-top{
+                padding-bottom: 26px;
+                .edora-adresse {
+                    padding-bottom: 28px;
+                }
+                .common-link{
+                    &.edora-mail{
+                        margin-top: 20px;
+                    }
+                }
+                .edora-newsletter-wrapper{
+                    margin-top: 54px;
+                    .edora-social-list{
+                        @include position-absolute(40px,0,null,null);
+                    }
+                }
+            }
+        }
+    }
+    @include respond(tablet){
+        padding-bottom: 44px;
+    }
+    @include respond(mobile){
+        padding:47px 0 25px;
+        .edora-bottom-wrapper{
+            padding-top: 17px;
+            .middle-wrap {
+                padding-bottom:18px;
+                border-bottom: 1px solid $white-border;
+                margin-bottom: 18px;
+                ul{
+                    @include flex(row,flex-start,flex-start,wrap,15px);
+                    li{
+                        margin: 0;
+                    }
+                }
+            }
+        }
+    }
+}
+.brown-theme{
+    #site-footer{
+        background-color: $black;
+        .edora-cta-block{
+            background-color: $footer-brown;
+            .common-btn{
+                &.border-sky{
+                    border-color: $yellow;
+                    // background: url("../assets/images/yellow-btn.svg") no-repeat right 15px center / contain;
+                    // background-size: 20px;
+                    // padding-right: 45px;
+                    img{
+                        display: none;
+                    }
+                }
+            }
+            // &::after{
+            //     background-image: url("../assets/images/orange-bg.svg");
+            // }
+        }
+        .edora-footer{
+            .edora-footer-top{
+                .common-link{
+                    a{
+                        color: $yellow;
+                        border-bottom: 1px solid $yellow;
+                    }
+                }
+                .edora-newsletter-wrapper{
+                    .edora-newsletter_form{
+                        .quform-element-submit{
+                            .quform-button-submit-default{
+                                .quform-submit{
+                                    background-color: $yellow;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

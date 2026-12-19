@@ -1,0 +1,304 @@
+@use "../inc/mixins" as *;
+@use "../inc/var" as *;
+.edora-inbanner-sec{
+    padding: 29px 0 43px;
+    .edora-inbanner-wrapper{
+        @include border-radius(20px);
+        padding: 75px 30px 30px;
+        @include text-align(center);
+        @include position-relative;
+        @include z-index(2);
+        background: rgba(0,0,0,0) linear-gradient(76deg, #2F82D7 0%, #3AA853 100%) 0% 0% no-repeat padding-box;
+        min-height: 311px;
+        @include flex(column,space-between, flex-start,wrap,15px);
+        .grid-x {
+            @include full-width;
+        }
+        *{
+            color: $white;
+        }
+        &::after{
+            @include position-absolute(20px,0,null,0);
+            content: "";
+            background: url("../assets/images/white-roundbg.svg") no-repeat right bottom / contain;
+            width: 542px;
+            height: 411px;
+            margin-inline: auto;
+            @include z-index(-1);
+        }
+        h5{
+            letter-spacing: 0.44px;
+            font-weight: $font-normal;
+        }
+        .edora-terms-area{
+            padding-top: 46px;
+            @include full-width;
+            .edora-terms-filter{
+                ul{
+                    @include flex(row,center,center,wrap,8px);
+                    li{
+                        margin: 0;
+                        a{
+                            display: flex;
+                            text-decoration: none;
+                            padding: 6px 16px;
+                            background-color: transparent;
+                            @include border-radius(28px);
+                            font-family: $font-outfit;
+                            font-weight: $font-medium;
+                            &.active{
+                                background-color: $white;
+                                color: $blue;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @include respond(tablet){
+        padding-top: 8px;
+        .edora-inbanner-wrapper{
+            min-height: 331px;
+            &::after{
+                top: 28px;
+            }
+            .edora-terms-area{
+                padding-top: 32px;
+                @include position-relative;
+                .edora-terms-filter{
+                    .edora-term-default {
+                        a{
+                            padding: 6px 20px;
+                            background: $white;
+                            display: flex;
+                            border-radius: 28px;
+                            color: $blue;
+                            @include position-relative;
+                            font-family: $font-outfit;
+                            max-width: 331px;
+                            margin-inline: auto;
+                            &::after{
+                                @include position-absolute(8px,8px,null,null);
+                                content: "";
+                                background: url("../assets/images/blue-arr.svg") no-repeat right center / cover;
+                                width: 20px;
+                                height: 20px;
+                                rotate: 90deg;
+                                @include transition(all);
+                            }
+                        }
+                    }
+                    &.is-active{
+                        .edora-term-default {
+                            a{
+                                border-bottom-left-radius: 0px;
+                                border-bottom-right-radius: 0px;
+                                &::after{
+                                    rotate: -90deg
+                                }
+                            }
+                        }
+                        ul{
+                            @include position-absolute(100%,0,null,0);
+                            width: 331px;
+                            margin-inline: auto;
+                            display: flex!important;
+                            padding: 0px 20px 12px;
+                            background-color: $white;
+                            border-bottom-left-radius: 28px;
+                            border-bottom-right-radius: 28px;
+                            box-shadow: 1px 4px 5px 0px rgba(0,0,0,0.11);
+                            -webkit-box-shadow: 1px 4px 5px 0px rgba(0,0,0,0.11);
+                            -moz-box-shadow: 1px 4px 5px 0px rgba(0,0,0,0.11);
+                            @include flex(column,flex-start,flex-start,wrap,4px);
+                            li{
+                                a{
+                                    padding: 0;
+                                    color: $blue;
+                                    &.active{
+                                        color: $sky-blue;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @include respond(mobile){
+        padding-block: 24px;
+        .edora-inbanner-wrapper{
+            min-height: 229px;
+            padding: 34px 18px;
+            &::after{
+                top: unset;
+                width: 274px;
+                height: 208px;
+                bottom: 0;
+            }
+            .edora-banner-title{
+                h2{
+                    margin-bottom: 10px;
+                }
+            }
+            .edora-terms-area{
+                padding-top:16px;
+                .edora-terms-filter{
+                    .edora-term-default {
+                        a{
+                            padding: 8px 20px;
+                            font-size: 16px;
+                            max-width: 100%;
+                        }
+                    }
+                    &.is-active{
+                        ul{
+                            @include full-width;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &.edora-presse-banner{
+        .edora-inbanner-wrapper{
+            padding-top: 47px;
+            @include text-align(left);
+            background: rgba(0,0,0,0) linear-gradient(76deg, #D3E55E 0%, #7EC28A 50%) 0% 0% no-repeat padding-box;
+            .edora-terms-filter{
+                ul{
+                    justify-content: flex-start;
+                }
+            }
+            .edora-contacts-presse{
+                @include flex(row,flex-end,center,wrap,25px);
+                .edora-contact-presse{
+                    .edora-presse-nom{
+                        p{
+                            font-weight: $font-bold;
+                            margin-bottom: 8px;
+                        }
+                    }
+                    .edora-presse-info{
+                        a{
+                            font-weight: $font-medium;
+                            @include flex(row,flex-start,center,wrap,16px);
+                        }
+                    }
+                    &:first-child{
+                        padding-right: 25px;
+                        border-right: 1px solid $white-opa4;
+                    }
+                }
+            }
+            
+        }
+        @include respond(tablet){
+            padding-bottom: 24px;
+            .edora-inbanner-wrapper{
+                padding: 30px 49px 40px 49px;
+                background: rgba(0,0,0,0) linear-gradient(319deg, #7EC28A 50%, #D3E55E 100%) 0% 0% no-repeat padding-box;
+                .grid-x{
+                    margin: 0;
+                    .cell{
+                        margin: 0;
+                        @include full-width;
+                    }
+                }
+                .edora-banner-title{
+                    h2{
+                        @include text-align(center);
+                        br{
+                            @include display-mode(none);
+                        }
+                    }
+                }
+                .edora-contacts-presse{
+                    margin-top: 28px; 
+                    justify-content: center;
+                }
+            }
+        }
+        @include respond(mobile){
+            padding-bottom: 14px;
+            .edora-inbanner-wrapper{
+                padding: 28px 19px;
+                background: rgba(0,0,0,0) linear-gradient(339deg, #7EC28A 28%, #D3E55E 100%) 0% 0% no-repeat padding-box;
+                .edora-banner-title{
+                    h2{
+                        @include text-align(left);
+                        br{
+                            @include display-mode(block);
+                        }
+                    }
+                }
+                .edora-contacts-presse{
+                    margin-top: 35px; 
+                    @include flex(column, flex-start,flex-start,wrap,12px);
+                    .edora-contact-presse{
+                        @include full-width;
+                        &:first-child{
+                            padding: 0 0 12px 0;
+                            border: 0;
+                            border-bottom: 1px solid $white-opa4;
+                        }
+                        .edora-presse-info{
+                            @include flex(column,flex-start,flex-start,wrap,6px);
+                            a{
+                                font-weight: $font-medium;
+                                @include flex(row,flex-start,center,wrap,8px);
+                                svg{
+                                    width: 13px;
+                                }
+                            }
+                        }
+                    }
+
+                }
+                .edora-terms-area{
+                    padding-top: 6px;
+                }
+            
+            }
+        }
+    }
+}
+.edora-news-section{
+    padding: 43px 0 94px;
+    .edora-news-cpt{
+        .edora-news-item{
+            a{
+                .edora-news-content {
+                    .edora-left{
+                        .edora-types-de-news-term{
+                            display: none;
+                        }
+                    }
+                }
+            }
+        } 
+    }   
+    .custom-pagination{
+        margin-top: 46px;
+    }
+    @include respond(tablet){
+        padding:23px 0 99px;
+        .edora-news-cpt {
+            padding: 0 0 68px 0;
+        }
+        .custom-pagination{
+            margin-top: 36px;
+        }
+    }
+    @include respond(mobile){
+        padding:24px 0 75px;
+        .edora-news-cpt {
+            padding: 0;
+        }
+        .custom-pagination{
+            margin-top: 75px;
+        }
+    }
+}

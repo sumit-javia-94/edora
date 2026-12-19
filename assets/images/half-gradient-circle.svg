@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="524" height="458" viewBox="0 0 524 458">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_30753" data-name="Rectangle 30753" width="524" height="458" transform="translate(1012 1817.422)" fill="#fff"/>
+    </clipPath>
+    <radialGradient id="radial-gradient" cx="0.5" cy="0.367" r="0.5" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ffa700"/>
+      <stop offset="0.23" stop-color="#ffe500"/>
+      <stop offset="0.424" stop-color="#d7e260"/>
+      <stop offset="0.513" stop-color="#2bb349"/>
+      <stop offset="0.669" stop-color="#0077ef"/>
+      <stop offset="0.769" stop-color="#004c92"/>
+      <stop offset="1" stop-color="#00427d"/>
+    </radialGradient>
+  </defs>
+  <g id="Mask_Group_136001" data-name="Mask Group 136001" transform="translate(-1012 -1817.422)" clip-path="url(#clip-path)">
+    <path id="Path_192855" data-name="Path 192855" d="M0,194.89A376.575,376.575,0,0,1,53.914,0H218.7a250.99,250.99,0,0,0-92.4,194.89c0,139.071,112.971,252.043,252.042,252.043,139.262,0,252.043-112.972,252.043-252.043A251.423,251.423,0,0,0,538.186,0h164.6A376.575,376.575,0,0,1,756.7,194.89c0,208.988-169.362,378.35-378.35,378.35S0,403.878,0,194.89" transform="translate(1102.03 1652.506)" fill="url(#radial-gradient)"/>
+  </g>
+</svg>

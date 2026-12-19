@@ -1,0 +1,598 @@
+@use "../inc/mixins" as *;
+@use "../inc/var" as *;
+
+.edoraa-flexible-sec{
+    padding: 115px 0 76px;
+    @include position-relative;
+    background-color: $white;
+    .edora-tabbing{
+        > ul{
+            @include flex(row,center,center,wrap,null);
+            padding: 9px 12px;
+            width: fit-content;
+            border: 1px solid $border;
+            @include border-radius(28px);
+            margin: 0 auto;
+            background-color: $white;
+            @include position-absolute(-28px,0,null,0);
+            @include transition(all);
+            gap: 5px;
+            li{
+                font-family: $font-outfit;
+                font-weight: $font-medium;
+                margin: 0;
+                a{
+                    text-decoration: none;
+                    padding: 6px 15px;
+                    @include border-radius(25px);
+                    background-color: transparent;
+                    color: $black;
+                }
+                &.ui-state-active{
+                    a{
+                        // background: linear-gradient(245deg, #ffd623, #f47d23);
+                        color: $white;
+                        display: flex;
+                    }
+                }
+            }
+            &.fixed{
+                position: fixed;
+                top: 20px;
+                left: 0;
+                right: 0;
+                z-index: 1000;
+            }
+        }
+        .edora-flexible-content{
+            p:not(.sub-head), li{
+                @include mediumfont;
+                font-family: $font-raleway;
+                font-weight: $font-normal;
+                line-height: 30px;
+            }
+            .edora-flexible-tab {
+                .edora-titretxt-sec{
+                    padding-block: 35px;
+                    .edora-titretxt-title {
+                        max-width: 503px;
+                    }
+                }
+                .edora-separator-sec{
+                    padding-block: 35px;
+                    hr{
+                        max-width: 100%;
+                        margin: 0;
+                        border-color: $black-opa;
+                    }
+                }
+                .edora-imgtext-sec {
+                    padding-block: 35px;
+                    .edora-imgtext-img {
+                        img{
+                            @include border-radius(15px);
+                        }
+                    }
+                    .edora-imgtext-text {
+                        ul{
+                            list-style-type: none;
+                            li{
+                                margin: 0;
+                                padding-left: 26px;
+                                @include position-relative;
+                                margin-bottom: 10px;
+                                &::before{
+                                    @include position-absolute(10px,null,null,0);
+                                    content: "";
+                                    width: 9px;
+                                    height: 9px;
+                                    @include border-radius(50px);
+                                    background: transparent linear-gradient(271deg, #FFD623 0%, #F47D23 100%) 0% 0% no-repeat padding-box;
+                                }
+                            }
+                        }
+                    }
+                    &.text-image{
+                        .edora-imgtext-img{
+                            img{
+                                margin-left: auto;
+                                display: block;
+                            }
+                        }
+                         .edora-imgtext-text{
+                            max-width: 572px
+                        }
+                        .edora-imgtext-title {
+                            max-width: 505px;
+                        }
+                    }
+                }
+                .edora-cta-wrapper{
+                    @include border-radius(15px);
+                    // background:  linear-gradient(260deg, #FFD623 -29%, #F47D23 100%) 0% 0% no-repeat padding-box;
+                    padding: 10px 0px 30px 61px;
+                    margin-block: 35px;
+                    @include position-relative;
+                    @include z-index(0);
+                    *{
+                        color: $white;
+                    }
+                    .edora-cta-title{
+                        max-width: 705px;
+                        margin: 25px 0 35px;
+                    }
+                    .edora-cta-picto{
+                        @include position-absolute(null,0,0,null);
+                        @include z-index(-1);
+                    }
+                    @include respond(minilaptop){
+                        padding-left: 35px;
+                    }
+                }
+            }
+            .edora-member-sec{
+                padding-bottom: 86px;
+
+            }
+        }
+    }
+    @include respond(tablet){
+        padding-top: 0;
+        .edora-tabbing{
+            @include position-relative;
+            > ul{
+                padding: 9px 0px;
+                width: auto;
+                border: 0;
+                @include border-radius(0px);
+                margin: 0;
+                background-color: $white;
+                position: unset;
+                justify-content: flex-start;
+                white-space: nowrap;
+                scroll-snap-type: x mandatory;
+                scroll-behavior: smooth;
+                overflow-x: scroll;
+                flex-wrap: nowrap;
+                scrollbar-color: auto;
+                @include position-relative;
+                height: 50px;
+                top: 0;
+                border-style: solid;
+                border-image: linear-gradient(to right, #95191900 40px, $border 40px calc(100% - 40px), #f000 calc(100% - 40px) ) 1;
+                border-bottom-width: 1px;
+                li{
+                    scroll-snap-align: center; 
+                    &:first-child{
+                        margin-left: 40px;
+                    }
+                }
+                &.fixed{
+                    top: 0px;
+                }
+
+               
+            }
+            .edora-flexible-content{
+                p:not(.sub-head), li{
+                    @include mediumfont;
+                    font-family: $font-raleway;
+                    font-weight: $font-normal;
+                    line-height: 30px;
+                }
+                .edora-flexible-tab {
+                    .edora-titretxt-sec{
+                        .edora-titretxt-title {
+                            max-width: 688px;
+                        }
+                    }
+                    .edora-separator-sec{
+                       padding: 10px 0 0;
+                    }
+                    .edora-imgtext-sec {
+                        .edora-imgtext-title {
+                            br{
+                                display: none
+                            }
+                        }
+                        .edora-imgtext-img {
+                            img{
+                                @include full-width;
+                                margin-bottom: 30px;
+                            }
+                        }
+                    
+                        &.text-image{
+                            .edora-imgtext-img{
+                                img{
+                                    margin: 75px 0 0 0;
+                                    @include full-width;
+                                }
+                            }
+                             .edora-imgtext-text{
+                                max-width: 688px
+                            }
+                        }
+                    }
+                    .edora-cta-wrapper{
+                        padding: 10px 0px 40px 38px;
+                    }
+                }
+                .edora-member-sec{
+                   padding: 40px 0 26px;
+                }
+            }
+            &::after{
+                @include position-absolute(0,-11px,null,null);
+                content: "";
+                width: 75px;
+                height: 55px;
+                background: transparent linear-gradient(90deg, #FFF0 0%, #FFF 100%) 0% 0% no-repeat padding-box;
+            }
+        }
+    }
+    @include respond(mobile){
+        padding: 0 0 56px;
+        .edora-tabbing{
+            > ul{
+                border-image: linear-gradient(to right, #95191900 20px, $border 20px calc(100% - 20px), #f000 calc(100% - 20px) ) 1;
+                li{
+                    &:first-child{
+                        margin-left: 20px;
+                    }   
+                }
+            }
+            .edora-flexible-content{
+                .edora-flexible-tab {
+                    .edora-titretxt-sec{
+                        padding-block: 30px;
+                    }
+                    .edora-separator-sec{
+                       padding: 10px 0 0;
+                    }
+                    .edora-imgtext-sec {
+                        padding-block: 30px;
+                        .edora-imgtext-text {
+                            ul{
+                                list-style-type: none;
+                                li{
+                                    padding-left: 16px;
+                                    &::before{
+                                        width: 6px;
+                                        height: 6px;
+                                    }
+                                }
+                            }
+                        }
+                        .edora-imgtext-title {
+                            br{
+                                display: none
+                            }
+                        }
+                        .edora-imgtext-img {
+                            img{
+                                @include full-width;
+                                margin-bottom: 30px;
+                            }
+                        }
+                    
+                        &.text-image{
+                            .edora-imgtext-img{
+                                img{
+                                    margin: 30px 0 0 0;
+                                    @include full-width;
+                                }
+                            }
+                        }
+                    }
+                    .edora-cta-wrapper{
+                        padding: 10px 0px 38px 24px;
+                        margin-block: 25px;
+                        .edora-cta-title{
+                            margin-top: 16px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+.edora-news-cpt  {
+    row-gap: 84px;
+    padding-bottom: 68px;
+    .edora-news-item{
+        background-color: $white;
+        a{
+            @include flex(column,space-between,flex-start,null);
+            @include full-height;
+            color: $news-head;
+            .edora-news-content{
+                padding-top: 17px;
+                border-top: 1px solid $border;
+                .edora-top-content{
+                    @include flex(row,space-between,center,wrap,20px);
+                    span{
+                        @include mediumfont;
+                    }
+                    .edora-left{
+                        @include flex(row,space-between,center,wrap,14px);
+                    }
+                    .edora-right{
+                        .edora-date{
+                            span{
+                                font-size: 16px;
+                                color: $date-text;
+                            }
+                        }
+                    }
+                }
+                .edora-news-title{  
+                    margin-top: 14px;
+                }
+            }
+            .edora-news-img{
+                img{
+                   @include border-radius(15px);
+                }
+            }
+        }
+    }
+    .cta-box{
+        @include border-radius(15px);
+        padding: 29px 36px 25px 36px;
+        @include position-relative;
+        @include flex(column, space-between, flex-start, wrap,null);
+        @include z-index(0);
+        .whole-btn{
+            @include position-absolute(0,0,0,0);
+        }
+        *{
+            color: $white;
+        }
+        &::after{
+            @include position-absolute(null,-190px,-25%,null);
+            content: "";
+            background: url("../assets/images/white-roundbg.svg") no-repeat right bottom/cover;
+            width: 432px;
+            height: 327px;   
+            @include z-index(-1);    
+        }
+        &.txt_member_cta{
+            background: transparent linear-gradient(220deg, #FFD623 0%, #F47D23 100%) 0% 0% no-repeat padding-box;
+            .border-white{
+                border-color: $white-opa;
+            }
+            h5{
+                font-size: 25px;
+                line-height: 30px;
+            }
+        }
+        &.txt_social_cta {
+            background: transparent linear-gradient(43deg, #31BCCE 0%, #7EC041 100%) 0% 0% no-repeat padding-box;
+        }
+        &.txt_newsletter_cta {
+            background: transparent linear-gradient(36deg, #046ED5 0%, #30B3EB 51%, #E1F1F6 100%) 0% 0% no-repeat padding-box;
+            &::after{
+                display: none;
+            }
+            .edora-ctabox-btn{
+                @include full-width;
+            }
+            .quform {
+                .quform-element-submit{
+                    @include position-absolute(6px,8px,null,null);
+                    margin: 0;
+                    .quform-button-submit-default{
+                        margin: 0;
+                        .quform-submit{
+                            width: auto !important;
+                        }
+                    }
+                }
+                .quform-child-elements{
+                    @include position-relative;
+                    @include border-radius(26px);
+                    background-color: $white-bg;
+                    padding: 14px 9px 13px 16px;
+                    .quform-spacer{
+                        padding: 0;
+                        margin: 0;
+                        .quform-field-email{
+                            background-color: transparent;
+                            border: 0;
+                            padding: 0;
+                            font-size: 16px;
+                            color: $white;
+                            &::placeholder{
+                                color: $white;
+                            }
+                            &:focus{
+                                box-shadow: none;
+                            }
+                        }
+                    }
+                }
+                .quform-loading{
+                    @include position-absolute(null,-45px,null,null);
+                }
+            }
+        }
+        @include respond(laptop){
+            padding-inline: 28px;
+        }
+        @include respond(minilaptop){
+            padding-inline: 28px;
+            &.txt_newsletter_cta {
+                .quform {
+                    .quform-element-submit{
+                       position: unset;
+                       margin-top: 17px;
+                    }
+                    .quform-child-elements{
+                        position: unset;
+                        @include border-radius(0px);
+                        background-color: transparent;
+                        padding: 0;
+                        .quform-spacer{
+                            .quform-field-email{
+                                @include border-radius(26px);
+                                background-color: $white-bg;
+                                padding: 14px 9px 13px 16px;
+                                font-size: 16px;
+                                color: $white;
+                                &::placeholder{
+                                    color: $white;
+                                }
+                                &:focus{
+                                    box-shadow: none;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        @include respond(tablet){
+            padding: 26px;
+            &::after{
+                right: -245px;
+                bottom: -10%;
+            }
+        }
+        @include respond(mobile){
+            padding: 21px;
+            min-height: 205px;
+            &::after{
+                right: -66px;
+                bottom: 0;
+                width: 236px;
+                height: 242px;
+                background-size: contain;
+            }
+        }
+    }
+    @include respond(tablet){
+        row-gap: 20px;
+         padding: 36px 0 50px;
+        .edora-news-item{
+            a{
+                .edora-news-content{
+                    .edora-top-content{
+                        .edora-left{
+                            .edora-types-de-news-term {
+                                display: none;
+                            }
+                        }
+                    }
+                } 
+            }
+        }
+    }
+    @include respond(mobile){
+        row-gap: 28px;
+        padding: 22px 0 18px;
+        .edora-news-item{
+            a{
+                .edora-news-content{
+                    padding-top: 12px;
+                    .edora-top-content{
+                        .edora-right{
+                            .edora-date {
+                                span{
+                                    font-size: 14px;
+                                }
+                            }
+                        }
+                        .edora-news-title{
+                            margin-top: 12px;
+                            h5{
+                                margin-bottom: 12px;
+                            }
+                        }
+                    }
+                } 
+            }
+        }
+    }
+}
+.edora-member-sec {
+    &.grid{
+        row-gap: 32px;
+        .cell{
+            background-color: $white;
+            @include border-radius(15px);
+            aspect-ratio: 1;
+            border: 1px solid $light-border;
+            @include flex(column,center,center,wrap,null);
+            @include position-relative;
+            &.member-btn-box{
+                padding: 25px 30px 21px;
+                justify-content: space-between;
+                align-items: flex-start;
+                @include position-relative;
+                overflow: hidden;
+                @include z-index(0);
+                .whole-btn{
+                    @include position-absolute(0,0,0,0);
+                }
+                .m-btn{
+                    position: unset;
+                    display: block;
+                    padding: 0;
+                    width: auto;
+                    height: auto;
+                    img{
+                        width: 36px;
+                    }
+                }
+                &::after{
+                    @include position-absolute(null,0,0,null);
+                    content: "";
+                    background: url("../assets/images/grey-circle.svg") no-repeat right -270px bottom -115px /contain;
+                    width: 432px;
+                    height: 327px;
+                    @include z-index(-1);
+                }
+            }
+            a{
+                padding: 48px;
+                @include position-absolute(0,0,0,0);
+                @include full-width;
+                @include full-height;
+                @include flex(column,center,center,wrap,null);
+                overflow: hidden;
+            }
+        }
+    @include respond(tablet){
+        .cell{
+            &.member-btn-box{
+                &::after{
+                    background: url("../assets/images/grey-circle.svg") no-repeat right -190px bottom -90px/contain;
+                    width: 300px;
+                    height: 241px;
+                }
+            }
+            a{
+                padding: 28px;
+            }
+        }
+    }
+    @include respond(mobile){
+        row-gap: 20px;
+        .cell{
+            &.member-btn-box{
+                padding: 19px 17px 21px;
+                .m-btn{
+                    img{
+                        width: 28px;
+                    }
+                }
+                &::after{
+                    width: 284px;
+                    height: 232px;
+                }
+            }
+        }
+    }
+}
+}
